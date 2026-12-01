@@ -43,7 +43,7 @@ export const experience: Job[] = [
     start: 'Feb 2025',
     end: 'Present',
     points: [
-      'Own three production Flutter apps — PDI Connect, PDI Mobile and BlueVote Canvasser — from first prototype to App Store and Play Console.',
+      'Own three production Flutter apps, including PDI Connect and PDI Mobile, from first prototype to App Store and Play Console.',
       'Built Mapbox turf maps that render live GeoJSON polygons, so field teams can see exactly where they have and haven’t knocked.',
       'Untangled Branch.io deep links across Universal Links and App Links, and keep all three apps above 99% crash-free.',
       'Tracked down Android 12+ FCM ANRs that were crashing the app in production, and shipped in-app updates and Lottie onboarding.',
@@ -90,10 +90,10 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'BlueVote Canvasser',
-    kind: 'Work · iOS & Android',
+    title: 'Live field maps',
+    kind: 'Work · Feature I built',
     blurb:
-      'Field app for door-to-door canvassing. Turf maps, walk lists and offline-friendly data entry for volunteers.',
+      'Mapbox maps that draw live GeoJSON territories, so field teams see at a glance which streets they’ve covered and which are left. Data entry keeps working when the signal drops.',
     tags: ['Flutter', 'Mapbox', 'GeoJSON'],
     accent: '#4FD1FF',
   },
