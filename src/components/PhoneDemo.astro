@@ -1,67 +1,206 @@
 ---
-// A looping, hand-built recreation of my keyboard_dock package in action.
-// The timeline lives in scripts/phone.ts.
-const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+// A looping, hand-built replay of MyDay, my habits app: check off a task,
+// the ring fills, the card opens into its detail page with a hero
+// transition, the chart grows, a release lands in the Dynamic Island.
+// The timeline lives in scripts/phone.ts. Without JS (or with reduced
+// motion) it's a still of the home screen, which reads fine on its own.
+const week = [
+  ['M', 30, 'done'],
+  ['T', 1, 'today'],
+  ['W', 2, ''],
+  ['T', 3, ''],
+  ['F', 4, ''],
+  ['S', 5, ''],
+  ['S', 6, ''],
+] as const;
+// Bar heights and confetti colours live in the stylesheet: the site's CSP
+// blocks inline style attributes.
+const days = week.map(([d]) => d);
+const habits = [
+  ['Run', 6],
+  ['Read', 5],
+  ['No phone after 10', 4],
+] as const;
 ---
 
 <div class="demo">
   <div class="phone" data-phone>
-    <div class="phone__screen">
+    <div class="screen" data-screen>
       <div class="status mono">
         <span>9:41</span>
-        <span class="island"></span>
         <span class="bat"><i></i></span>
       </div>
 
-      <div class="app">
-        <p class="app__back">‹ Back</p>
-        <p class="app__title">Create account</p>
-        <p class="app__sub">It only takes a minute.</p>
-
-        <label class="field" data-field="0">
-          <span class="field__label">Name</span>
-          <span class="field__value"><span data-type></span><i class="caret"></i></span>
-        </label>
-        <label class="field" data-field="1">
-          <span class="field__label">Email</span>
-          <span class="field__value"><span data-type></span><i class="caret"></i></span>
-        </label>
-        <label class="field">
-          <span class="field__label">City</span>
-          <span class="field__value"></span>
-        </label>
-      </div>
-
-      <div class="dock" data-dock>
-        <span class="dock__btn" data-dock-btn>Continue</span>
-      </div>
-
-      <div class="kb" data-kb aria-hidden="true">
-        {rows.map((r, i) => (
-          <div class={`kb__row kb__row--${i}`}>
-            {i === 2 && <span class="key key--wide">⇧</span>}
-            {[...r].map((k) => <span class="key" data-key={k}>{k}</span>)}
-            {i === 2 && <span class="key key--wide">⌫</span>}
-          </div>
-        ))}
-        <div class="kb__row">
-          <span class="key key--wide">123</span>
-          <span class="key key--space" data-key=" ">space</span>
-          <span class="key key--wide key--go">next</span>
+      <div class="island" data-island>
+        <div class="island__body" data-island-body>
+          <span class="island__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span class="island__text">
+            <b>v1.2.0 is live</b>
+            <small>App Store &amp; Play · 100% rollout</small>
+          </span>
         </div>
       </div>
 
-      <div class="home"></div>
-      <div class="toast" data-toast>✓ Account created</div>
+      <div class="app" data-app>
+        <div class="home" data-home>
+          <header class="head">
+            <div>
+              <p class="head__hi">Good morning</p>
+              <p class="head__name">Manu</p>
+            </div>
+            <span class="avatar">M</span>
+          </header>
+
+          <div class="card" data-card>
+            <div class="card__copy" data-card-copy>
+              <p class="card__kicker">Today’s focus</p>
+              <p class="card__count"><span data-done>5</span> of 7 done</p>
+              <p class="card__streak">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.6 1.4-4 2.5-5.2.3 1.7 1.2 2.7 2.2 3.2C11.5 8.5 12 5.5 12 2z" /></svg>
+                12-day streak
+              </p>
+            </div>
+            <div class="ring" data-card-copy>
+              <svg viewBox="0 0 64 64">
+                <circle class="ring__track" cx="32" cy="32" r="26" />
+                <circle class="ring__fill" cx="32" cy="32" r="26" data-ring />
+              </svg>
+              <span class="ring__pct" data-pct>71%</span>
+            </div>
+          </div>
+
+          <div class="week">
+            {week.map(([d, n, s]) => (
+              <span class={`day ${s ? `day--${s}` : ''}`}>
+                <small>{d}</small>
+                <b>{n}</b>
+              </span>
+            ))}
+          </div>
+
+          <p class="list-title">Up next</p>
+          <ul class="tasks">
+            <li class="task task--done">
+              <div class="task__fg">
+                <span class="check"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8.5" /></svg></span>
+                <span class="task__name">Morning run</span>
+                <span class="task__time mono">7:00</span>
+              </div>
+            </li>
+            <li class="task" data-task>
+              <div class="task__bg mono">Done ✓</div>
+              <div class="task__fg" data-task-fg>
+                <span class="check" data-check>
+                  <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8.5" data-check-path /></svg>
+                </span>
+                <span class="task__name"><span class="task__text">Ship keyboard_dock<i class="strike" data-strike></i></span></span>
+                <span class="task__time mono">10:30</span>
+              </div>
+            </li>
+            <li class="task">
+              <div class="task__fg">
+                <span class="check"></span>
+                <span class="task__name">Pickleball</span>
+                <span class="task__time mono">6 pm</span>
+              </div>
+            </li>
+            <li class="task">
+              <div class="task__fg">
+                <span class="check"></span>
+                <span class="task__name">Read 20 pages</span>
+                <span class="task__time mono">9 pm</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="burst" data-burst>
+            {Array.from({ length: 14 }, () => <i></i>)}
+          </div>
+        </div>
+
+        <nav class="nav">
+          <span class="nav__item is-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z" /></svg>
+            Today
+          </span>
+          <span class="nav__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>
+          </span>
+          <span class="nav__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+          </span>
+          <span class="nav__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+          </span>
+        </nav>
+
+        <div class="detail" data-detail aria-hidden="true">
+          <div class="detail__top">
+            <div class="detail__bar" data-detail-in>
+              <span class="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7" /></svg>
+              </span>
+              <span>Weekly insights</span>
+              <span class="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" /></svg>
+              </span>
+            </div>
+            <p class="detail__kicker" data-detail-in>This week</p>
+            <p class="detail__big" data-detail-in><span data-big>86</span>%<span class="up mono">+12%</span></p>
+
+            <div class="chart" data-detail-in>
+              {days.map((d, i) => (
+                <span class={`chart__col ${i === 1 ? 'is-today' : ''}`}>
+                  <i data-bar></i>
+                  <small>{d}</small>
+                </span>
+              ))}
+              <svg class="chart__line" viewBox="0 0 100 60" preserveAspectRatio="none">
+                <path pathLength="1" d="M2 38 C 12 30, 18 22, 25 24 S 38 40, 46 32 S 58 10, 66 16 S 80 30, 88 14 S 96 8, 98 6" data-line />
+              </svg>
+            </div>
+          </div>
+
+          <div class="tiles">
+            <div class="tile" data-detail-in>
+              <small>Focus time</small>
+              <b><span data-count="26">26</span>h</b>
+              <span class="tile__bar"><i></i></span>
+            </div>
+            <div class="tile" data-detail-in>
+              <small>Habits kept</small>
+              <b><span data-count="41">41</span>/48</b>
+              <span class="tile__bar tile__bar--mint"><i></i></span>
+            </div>
+          </div>
+
+          <div class="habits" data-detail-in>
+            <p class="habits__title">Habits <small>this week</small></p>
+            {habits.map(([label, n]) => (
+              <div class="habit">
+                <span>{label}</span>
+                <span class="dots">
+                  {Array.from({ length: 7 }, (_, i) => (i < n ? <i class="is-on" data-dot></i> : <i></i>))}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <span class="touch" data-touch></span>
+      <div class="home-bar"></div>
     </div>
   </div>
 
   <span class="chip chip--a mono" data-float="18">160 / 160 pub points</span>
-  <span class="chip chip--b mono" data-float="-24">0 dependencies</span>
+  <span class="chip chip--b mono" data-float="-24">60 fps, no jank</span>
   <span class="chip chip--c mono" data-float="12">99%+ crash-free</span>
 
-  <a class="demo__caption mono" href="https://pub.dev/packages/keyboard_dock" target="_blank" rel="noopener">
-    <span class="pulse"></span> keyboard_dock — my package, running live
+  <a class="demo__caption mono" href="#work">
+    <span class="pulse"></span> MyDay — the kind of motion I build in Flutter
   </a>
 </div>
 
@@ -81,38 +220,44 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.08) inset,
       0 50px 100px -20px rgba(0, 0, 0, 0.8),
-      0 30px 60px -30px rgba(43, 127, 255, 0.5);
+      0 30px 80px -30px rgba(124, 92, 255, 0.55);
     transform-style: preserve-3d;
     will-change: transform;
   }
-  .phone__screen {
+  .screen {
     position: relative;
     height: 100%;
     border-radius: 42px;
     overflow: hidden;
-    background: #f7f8fc;
-    color: #111725;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(124, 92, 255, 0.22), transparent 60%),
+      radial-gradient(90% 50% at 0% 100%, rgba(79, 209, 255, 0.12), transparent 60%),
+      #090c14;
+    color: #eef2fa;
     font-size: 13px;
+    line-height: 1.3;
+    /* Keeps the clip-path and transforms inside the rounded screen in Safari. */
+    isolation: isolate;
   }
+  .screen p {
+    margin: 0;
+  }
+
   .status {
+    position: relative;
+    z-index: 6;
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 46px;
-    padding: 0 26px;
+    padding: 0 28px;
     font-size: 12px;
     font-weight: 600;
-  }
-  .island {
-    width: 92px;
-    height: 26px;
-    border-radius: 20px;
-    background: #000;
   }
   .bat {
     width: 22px;
     height: 11px;
-    border: 1.5px solid #111725;
+    border: 1.5px solid currentColor;
     border-radius: 3px;
     padding: 1px;
   }
@@ -120,155 +265,564 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
     display: block;
     width: 80%;
     height: 100%;
-    background: #111725;
+    background: currentColor;
     border-radius: 1px;
   }
+
+  .island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 7;
+    width: 92px;
+    height: 26px;
+    margin-left: -46px;
+    border-radius: 20px;
+    background: #000;
+    overflow: hidden;
+  }
+  .island__body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 240px;
+    padding: 12px 14px;
+    opacity: 0;
+  }
+  .island__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #3ee0a1;
+    color: #052016;
+  }
+  .island__icon svg {
+    width: 18px;
+  }
+  .island__text b {
+    display: block;
+    font-size: 13px;
+  }
+  .island__text small {
+    font-size: 10.5px;
+    color: #8a96ab;
+    white-space: nowrap;
+  }
+
   .app {
-    padding: 6px 20px;
+    position: absolute;
+    inset: 46px 0 0;
   }
-  .app__back {
-    margin: 0;
-    color: #4a5bd6;
-    font-weight: 600;
+  .home {
+    position: relative;
+    padding: 4px 18px 0;
+    transform-origin: 50% 30%;
   }
-  .app__title {
-    margin: 14px 0 2px;
-    font-size: 24px;
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .head__hi {
+    font-size: 11.5px;
+    color: #8a96ab;
+  }
+  .head__name {
+    font-size: 23px;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
-  .app__sub {
-    margin: 0 0 18px;
-    color: #6a7387;
-  }
-  .field {
-    display: block;
-    margin-bottom: 11px;
-    padding: 9px 13px;
-    border: 1.5px solid #d5d9e4;
-    border-radius: 12px;
-    background: #fff;
-    transition: border-color 0.25s, box-shadow 0.25s;
-  }
-  .field.is-focus {
-    border-color: #4a5bd6;
-    box-shadow: 0 0 0 4px rgba(74, 91, 214, 0.12);
-  }
-  .field__label {
-    display: block;
-    font-size: 10.5px;
-    color: #7c8598;
-  }
-  .field__value {
-    display: block;
-    min-height: 19px;
-    font-weight: 500;
-  }
-  .caret {
-    display: none;
-    width: 1.5px;
-    height: 15px;
-    margin-left: 1px;
-    vertical-align: -2px;
-    background: #4a5bd6;
-    animation: blink 1s steps(1) infinite;
-  }
-  .field.is-focus .caret {
-    display: inline-block;
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-  .dock {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    padding: 12px 16px 34px;
-    background: #f7f8fc;
-    border-top: 1px solid #e3e6ee;
-    will-change: transform;
-  }
-  .dock__btn {
-    display: block;
-    padding: 13px;
-    border-radius: 14px;
-    background: #4a5bd6;
-    color: #fff;
-    text-align: center;
-    font-weight: 600;
-  }
-  .kb {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 3;
-    height: 238px;
-    padding: 9px 3px 40px;
-    background: #d2d5dd;
-    transform: translateY(100%);
-    will-change: transform;
-  }
-  .kb__row {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 9px;
-  }
-  .key {
+  .avatar {
     display: grid;
     place-items: center;
-    flex: 0 0 24px;
+    width: 36px;
     height: 36px;
-    border-radius: 6px;
-    background: #fff;
-    box-shadow: 0 1px 0 #8f939c;
-    font-size: 15px;
-    transition: background 0.1s, transform 0.1s;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb547, #ff7ab6);
+    color: #1a0c16;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px #090c14, 0 0 0 3.5px rgba(255, 181, 71, 0.5);
   }
-  .key.is-down {
-    background: #b6bac4;
-    transform: translateY(1px);
+
+  .card {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 112px;
+    padding: 16px 16px 16px 18px;
+    border-radius: 22px;
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgba(255, 255, 255, 0.28), transparent 55%),
+      linear-gradient(135deg, #2b7fff 0%, #7c5cff 58%, #c38bff 100%);
+    box-shadow: 0 18px 30px -16px rgba(124, 92, 255, 0.9);
+    overflow: hidden;
   }
-  .key--wide {
-    flex-basis: 36px;
-    background: #adb2bd;
-    font-size: 12px;
+  .card__kicker {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
   }
-  .key--space {
+  .card__count {
+    margin: 2px 0 10px !important;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card__streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px 4px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .card__streak svg {
+    width: 11px;
+    color: #ffd27a;
+  }
+  .ring {
+    position: relative;
+    width: 76px;
+    height: 76px;
+  }
+  .ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .ring circle {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .ring__track {
+    stroke: rgba(255, 255, 255, 0.22);
+  }
+  .ring__fill {
+    stroke: #fff;
+    /* 2πr for r = 26; phone.ts uses the same number. */
+    stroke-dasharray: 163.36;
+    stroke-dashoffset: 47.37;
+  }
+  .ring__pct {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .week {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0 12px;
+  }
+  .day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 32px;
+    padding: 6px 0 7px;
+    border-radius: 12px;
+    color: #8a96ab;
+  }
+  .day small {
+    font-size: 9.5px;
+  }
+  .day b {
+    font-size: 13px;
+    color: #c9d2e3;
+  }
+  .day--done {
+    background: rgba(62, 224, 161, 0.1);
+  }
+  .day--done b {
+    color: #3ee0a1;
+  }
+  .day--today {
+    background: #eef2fa;
+    color: #4a5268;
+  }
+  .day--today b {
+    color: #090c14;
+  }
+
+  .list-title {
+    margin-bottom: 8px !important;
+    font-size: 11px;
+    font-weight: 600;
+    color: #8a96ab;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tasks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .task {
+    position: relative;
+    margin-bottom: 7px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .task__bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 16px;
+    background: #3ee0a1;
+    color: #052016;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .task__fg {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(160, 190, 255, 0.1);
+    border-radius: 14px;
+    background: #121826;
+  }
+  .check {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 1.8px solid #3a4459;
+    border-radius: 7px;
+  }
+  .check svg {
+    width: 14px;
+    fill: none;
+    stroke: #052016;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+  }
+  .task--done .check,
+  .check.is-on {
+    border-color: #3ee0a1;
+    background: #3ee0a1;
+  }
+  .task--done .check svg {
+    stroke-dashoffset: 0;
+  }
+  .task__name {
+    position: relative;
     flex: 1;
-    max-width: 150px;
+    font-weight: 500;
+  }
+  .task--done .task__name {
+    color: #566176;
+    text-decoration: line-through;
+  }
+  .task__text {
+    position: relative;
+  }
+  .strike {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: #8a96ab;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .task__time {
+    font-size: 10.5px;
+    color: #566176;
+  }
+
+  .burst {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .burst i {
+    position: absolute;
+    width: 6px;
+    height: 9px;
+    border-radius: 2px;
+    background: #4fd1ff;
+    opacity: 0;
+  }
+  .burst i:nth-child(6n + 2) { background: #3ee0a1; }
+  .burst i:nth-child(6n + 3) { background: #ffb547; }
+  .burst i:nth-child(6n + 4) { background: #ff7ab6; }
+  .burst i:nth-child(6n + 5) { background: #c38bff; }
+  .burst i:nth-child(6n) { background: #fff; }
+
+  .nav {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    border: 1px solid rgba(160, 190, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(22, 29, 44, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .nav__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    color: #6b768c;
     font-size: 12px;
+    font-weight: 600;
   }
-  .key--go {
-    flex-basis: 64px;
+  .nav__item svg {
+    width: 18px;
   }
-  .home {
+  .nav__item.is-active {
+    padding-right: 16px;
+    background: #eef2fa;
+    color: #090c14;
+  }
+
+  .detail {
+    position: absolute;
+    inset: -46px 0 0;
+    z-index: 4;
+    background: #090c14;
+    visibility: hidden;
+  }
+  .detail__top {
+    height: 352px;
+    padding: 52px 18px 0;
+    border-radius: 0 0 30px 30px;
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgba(255, 255, 255, 0.25), transparent 55%),
+      linear-gradient(160deg, #2b7fff 0%, #7c5cff 60%, #c38bff 100%);
+  }
+  .detail__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .round {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .round svg {
+    width: 16px;
+  }
+  .detail__kicker {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .detail__big {
+    display: flex;
+    align-items: baseline;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .up {
+    margin-left: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(62, 224, 161, 0.95);
+    color: #052016;
+    font-size: 11px;
+    letter-spacing: 0;
+    align-self: center;
+  }
+  .chart {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 150px;
+    margin-top: 18px;
+  }
+  .chart__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 26px;
+    height: 100%;
+  }
+  .chart__col i {
+    display: block;
+    width: 100%;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.24);
+    transform-origin: bottom;
+  }
+  .chart__col:nth-child(1) i { height: 43%; }
+  .chart__col:nth-child(2) i { height: 56%; }
+  .chart__col:nth-child(3) i { height: 36%; }
+  .chart__col:nth-child(4) i { height: 66%; }
+  .chart__col:nth-child(5) i { height: 50%; }
+  .chart__col:nth-child(6) i { height: 76%; }
+  .chart__col:nth-child(7) i { height: 61%; }
+  .chart__col.is-today i {
+    background: #fff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+  }
+  .chart__col small {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .chart__line {
+    position: absolute;
+    inset: 0 0 22px;
+    width: 100%;
+    height: calc(100% - 22px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .chart__line path {
+    fill: none;
+    stroke: #3ee0a1;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    filter: drop-shadow(0 2px 6px rgba(5, 32, 22, 0.6));
+  }
+  .tiles {
+    display: flex;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+  .tile {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid rgba(160, 190, 255, 0.12);
+    border-radius: 16px;
+    background: #121826;
+  }
+  .tile small {
+    font-size: 10.5px;
+    color: #8a96ab;
+  }
+  .tile b {
+    display: block;
+    margin: 2px 0 8px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .tile__bar {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .tile__bar i {
+    display: block;
+    width: 72%;
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #2b7fff, #c38bff);
+  }
+  .tile__bar--mint i {
+    width: 85%;
+    background: linear-gradient(90deg, #22d3ee, #3ee0a1);
+  }
+
+  .habits {
+    margin: 0 18px;
+    padding: 12px 14px 6px;
+    border: 1px solid rgba(160, 190, 255, 0.12);
+    border-radius: 16px;
+    background: #121826;
+  }
+  .habits__title {
+    margin-bottom: 6px !important;
+    font-weight: 600;
+  }
+  .habits__title small {
+    margin-left: 4px;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #8a96ab;
+  }
+  .habit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 24px;
+    font-size: 12px;
+    color: #c9d2e3;
+  }
+  .dots {
+    display: flex;
+    gap: 4px;
+  }
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .dots i.is-on {
+    background: #3ee0a1;
+  }
+  .habit:nth-child(3) .dots i.is-on { background: #4fd1ff; }
+  .habit:nth-child(4) .dots i.is-on { background: #c38bff; }
+
+  .touch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 8;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home-bar {
     position: absolute;
     bottom: 8px;
     left: 50%;
-    z-index: 4;
+    z-index: 9;
     width: 110px;
     height: 4px;
     margin-left: -55px;
     border-radius: 3px;
-    background: #111725;
+    background: rgba(238, 242, 250, 0.85);
   }
-  .toast {
-    position: absolute;
-    top: 56px;
-    left: 50%;
-    z-index: 5;
-    padding: 9px 16px;
-    border-radius: 999px;
-    background: #111725;
-    color: #fff;
-    font-weight: 600;
-    white-space: nowrap;
-    transform: translate(-50%, -80px);
-  }
+
   .chip {
     position: absolute;
     z-index: 2;
