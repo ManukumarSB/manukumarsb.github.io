@@ -17,6 +17,19 @@ export type PubPackage = {
 // Last known numbers, used if pub.dev can't be reached during a build so the
 // site never deploys with an empty section.
 const fallback: Record<string, PubPackage> = {
+  offline_link: {
+    name: 'offline_link',
+    version: '0.1.0',
+    description:
+      'Connect nearby phones with no internet over Wi-Fi Aware, the local network or Bluetooth LE, behind one API. Works on iPhone and Android.',
+    published: '2026-12-01',
+    likes: 0,
+    downloads: 0,
+    points: null,
+    maxPoints: 160,
+    platforms: ['android', 'ios'],
+    repository: 'https://github.com/ManukumarSB/offline_link',
+  },
   keyboard_dock: {
     name: 'keyboard_dock',
     version: '0.1.0',
